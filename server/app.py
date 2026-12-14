@@ -15,7 +15,7 @@ migrate.init_app(app, db)
 bcrypt.init_app(app)
 
 
-# Get the logged-in user
+
 def get_current_user():
     user_id = session.get("user_id")
 
