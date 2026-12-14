@@ -3,6 +3,7 @@ from extensions import db, bcrypt
 from models import User, Note
 
 
+# Run database operations
 with app.app_context():
     db.create_all()
 
