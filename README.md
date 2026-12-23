@@ -1,83 +1,109 @@
-# Productivity App Backend
+# Productivity Notes App - Flask Backend
 
-## Description
+## Project Description
 
-This is a simple Flask backend for a Productivity App.
+This is a Flask REST API for a notes app. A user can sign up, log in and manage their own notes.
 
-Users can create accounts, log in, log out and manage their personal notes.
+It uses session-based authentication. Passwords are hashed with Flask-Bcrypt, and users can only see and change their own notes.
 
-The application uses Flask sessions for authentication and SQLite for storing data.
+## Installation Instructions
 
-## Technologies Used
+You need Python 3.11, Pipenv and Git.
 
-- Python
-- Flask
-- Flask-SQLAlchemy
-- Flask-Migrate
-- Flask-Bcrypt
-- SQLite
+1. Clone the repository and enter the folder:
 
-## Installation
+```bash
+git clone https://github.com/bradleychacha-tech/flask-c10-summative-lab-sessions-and-jwt-clients.git
+cd flask-c10-summative-lab-sessions-and-jwt-clients
+```
 
-1. Clone the repository.
-2. Open the server folder.
-3. Install the dependencies:
+2. Install the dependencies:
 
-   pipenv install
+```bash
+pipenv install
+```
 
-## Database Setup
+3. Activate the virtual environment:
 
-Run the following commands:
+```bash
+pipenv shell
+```
 
-    pipenv run flask --app app db upgrade
+4. Create the database tables:
 
-    pipenv run python seed.py
+```bash
+flask --app app db upgrade
+```
 
-## Running the Application
+5. Seed the database with example data:
 
-Start the backend:
+```bash
+python seed.py
+```
 
-    pipenv run python app.py
+## Run Instructions
 
-The backend runs on:
+Start the server from the project folder:
 
-    http://127.0.0.1:5555
+```bash
+flask --app app run
+```
 
-## Sample Login
+The API runs at `http://127.0.0.1:5000`
 
-Username: bradley
+## Test Account
 
-Password: password123
+This account is created by `seed.py`.
 
-## Authentication Routes
+- Username: `bradley`
+- Password: `password123`
 
-| Method | Route | Description |
-|--------|-------|-------------|
-| POST | /signup | Register a user |
-| POST | /login | Log in |
-| GET | /check_session | Check current session |
-| DELETE | /logout | Log out |
+## API Endpoints
 
-## Notes Routes
+### Authentication
 
-| Method | Route | Description |
-|--------|-------|-------------|
-| GET | /notes | Get all notes |
-| GET | /notes/:id | Get one note |
-| POST | /notes | Create a note |
-| PATCH | /notes/:id | Update a note |
-| DELETE | /notes/:id | Delete a note |
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| POST | `/signup` | Creates a new user account |
+| POST | `/login` | Logs a user in |
+| DELETE | `/logout` | Logs the current user out |
+| GET | `/check_session` | Returns the logged-in user |
 
-## Pagination
+Body for `/signup` and `/login`:
 
-Notes can be requested using page and per_page:
+```json
+{
+    "username": "kevin",
+    "password": "kevin123"
+}
+```
 
-    GET /notes?page=1&per_page=10
+### Notes
 
-## Security
+You must be logged in to use these endpoints.
 
-Passwords are hashed using Flask-Bcrypt.
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| GET | `/notes` | Returns your notes, one page at a time |
+| POST | `/notes` | Creates a new note |
+| GET | `/notes/<id>` | Returns one of your notes |
+| PATCH | `/notes/<id>` | Updates one of your notes |
+| DELETE | `/notes/<id>` | Deletes one of your notes |
 
-Users must be logged in to access the notes routes.
+Body for creating a note:
 
-Users can only view, update and delete their own notes.
+```json
+{
+    "title": "My Studies",
+    "content": "I am learning Python and Flask."
+}
+```
+
+### Common Status Codes
+
+| Code | Meaning |
+| --- | --- |
+| 200 | The request worked |
+| 201 | A user or note was created |
+| 401 | You are not logged in |
+| 404 | The note was not found, or it belongs to another user |
